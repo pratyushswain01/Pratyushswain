@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "PRJ-002",
+  "slug": "sentinel5g",
+  "name": "Sentinel5G",
+  "type": "Research & Engineering",
+  "category": [
+    "Cybersecurity",
+    "5G Networks",
+    "Artificial Intelligence",
+    "Federated Learning"
+  ],
+  "owner": "Pratyush Swain",
+  "ownerSite": "https://pratyushswain.in",
+  "canonicalUrl": "https://pratyushswain.in/projects/sentinel5g/",
+  "status": "in-development",
+  "visibility": "public-overview",
+  "version": "0.1.0",
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22",
+  "authentication": {
+    "publicOverview": "public",
+    "ownerManagement": "existing-portfolio-admin",
+    "privateArtifacts": "not-published-to-static-site"
+  },
+  "routing": {
+    "overview": "/projects/sentinel5g/",
+    "documentation": "/projects/sentinel5g/docs/",
+    "timeline": "/projects/sentinel5g/timeline/",
+    "research": "/projects/sentinel5g/research/"
+  },
+  "attribution": {
+    "sourceParameter": "src",
+    "acceptedSources": [
+      "portfolio",
+      "projects",
+      "direct"
+    ],
+    "note": "src is optional attribution metadata and must never carry credentials or authorization tokens."
+  },
+  "description": "An intelligent federated machine-learning framework for cyber-threat detection in simulated 5G network slices.",
+  "disclaimer": "Research prototype. No production telecom deployment or measured performance is claimed unless supported by published test evidence."
+}
