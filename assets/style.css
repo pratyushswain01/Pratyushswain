@@ -62,3 +62,21 @@ body:before,body:after{display:none}
 /* WHATSAPP CONTACT */
 .whatsapp{background:#16834a!important;border-color:#16834a!important;color:white!important}
 .whatsapp:hover{background:#116b3c!important;transform:translateY(-2px)}
+/* RESPONSIVE OVERFLOW FIX */
+html,body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+}
+.hero{
+    min-width:0;
+}
+.hero>*{
+    min-width:0;
+}
+.art{
+    min-width:0;
+}
+.chakra{
+    max-width:100%;
+}
