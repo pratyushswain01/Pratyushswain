@@ -203,19 +203,12 @@
   if (!window.matchMedia('(max-width:700px)').matches) return;
   var css = document.createElement('style');
   css.textContent =
-    '.rb.rb1,.rb.rb2{width:124vw;left:-12vw;right:auto;transform:rotate(6deg);font-size:11px;padding:6px 0}' +
-    '.rb.rb1{position:relative;top:auto}' +
-    '.rb.rb2{bottom:130px}' +
-    '#band{overflow:hidden;padding:30px 0}' +
+    '.rb.rb1,.rb.rb2{position:fixed;width:300px;transform:rotate(40deg);font-size:10px;padding:6px 0;z-index:5}' +
+    '.rb.rb1{top:26px;right:-110px;left:auto;bottom:auto}' +
+    '.rb.rb2{bottom:26px;left:-110px;right:auto;top:auto}' +
+    '#sec{flex-direction:column;align-items:center;gap:2px}' +
     '#fs{display:none}' +
     '#agree{left:10px;max-width:200px;font-size:12px;padding:8px 10px}';
   document.head.appendChild(css);
   document.querySelectorAll('main,footer').forEach(function (el) { el.style.zoom = 1; });
-  var gold = document.querySelector('.rb1');
-  var anchor = document.getElementById('ny') || document.querySelector('header');
-  if (!gold || !anchor) return;
-  var band = document.createElement('div');
-  band.id = 'band';
-  band.appendChild(gold);
-  anchor.after(band);
 })();
