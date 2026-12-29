@@ -198,17 +198,31 @@
   apply();
   setInterval(apply, 500);
 })();
-/* MOBILE */
+/* CORNERS */
 (function () {
-  if (!window.matchMedia('(max-width:700px)').matches) return;
+  var gold = document.querySelector('.rb1');
+  if (!gold) return;
+  var phone = window.matchMedia('(max-width:700px)').matches;
   var css = document.createElement('style');
   css.textContent =
-    '.rb.rb1,.rb.rb2{position:fixed;width:300px;transform:rotate(40deg);font-size:10px;padding:6px 0;z-index:5}' +
-    '.rb.rb1{top:26px;right:-110px;left:auto;bottom:auto}' +
-    '.rb.rb2{bottom:26px;left:-110px;right:auto;top:auto}' +
-    '#sec{flex-direction:column;align-items:center;gap:2px}' +
-    '#fs{display:none}' +
-    '#agree{left:10px;max-width:200px;font-size:12px;padding:8px 10px}';
+    '#c1{position:fixed;right:0;overflow:hidden;pointer-events:none;z-index:5;width:' + (phone ? 200 : 270) + 'px;height:' + (phone ? 200 : 270) + 'px}' +
+    '#c1 .rb{position:absolute;bottom:auto;left:auto;transform:rotate(40deg);' + (phone ? 'width:300px;right:-75px;top:62px' : 'width:440px;right:-115px;top:89px') + '}' +
+    '.rb.rb2{position:fixed;top:auto;right:auto;z-index:5;transform:rotate(40deg);' + (phone ? 'width:300px;left:-75px;bottom:62px' : 'width:460px;left:-115px;bottom:99px') + '}' +
+    '#agree{left:auto;right:16px;bottom:130px}' +
+    (phone ? '.rb{font-size:10px;padding:6px 0}#sec{flex-direction:column;align-items:center;gap:2px}#fs{display:none}#agree{max-width:190px;font-size:12px;padding:8px 10px}' : '');
   document.head.appendChild(css);
-  document.querySelectorAll('main,footer').forEach(function (el) { el.style.zoom = 1; });
+  if (phone) document.querySelectorAll('main,footer').forEach(function (el) { el.style.zoom = 1; });
+  var box = document.createElement('div');
+  box.id = 'c1';
+  box.appendChild(gold);
+  document.body.appendChild(box);
+  function place() {
+    var anchor = document.getElementById('ny') || document.querySelector('header');
+    box.style.top = (anchor ? Math.max(0, anchor.getBoundingClientRect().bottom) : 0) + 'px';
+  }
+  addEventListener('scroll', place, { passive: true });
+  addEventListener('resize', place);
+  addEventListener('load', place);
+  place();
+  setInterval(place, 1000);
 })();
