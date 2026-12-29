@@ -1,6 +1,13 @@
+@font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:url(fonts/marcellus-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:Mukta;font-weight:300;font-display:swap;src:url(fonts/mukta-latin-300-normal.woff2) format('woff2');}
+@font-face{font-family:Mukta;font-weight:300;font-display:swap;src:url(fonts/mukta-devanagari-300-normal.woff2) format('woff2');unicode-range:U+0900-097F;}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(fonts/mukta-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(fonts/mukta-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F;}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F;}
 :root{--bg:#FBF9F4;--ink:#24211D;--soft:#635B50;--teal:#1D5C58;--ochre:#A9824C;--line:#E6DCCB}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font:300 17px/1.7 Mukta,system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(#cdbd9f 1px,transparent 1.4px),linear-gradient(90deg,#a9824c14 1px,transparent 1px),linear-gradient(#a9824c14 1px,transparent 1px);background-size:18px 18px,144px 144px,144px 144px}
+body{font:300 17px/1.7 Mukta,system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(90deg,#a9824c14 1px,transparent 1px),linear-gradient(#a9824c14 1px,transparent 1px);background-size:144px 144px,144px 144px}
 body:before,body:after{content:"";position:fixed;width:520px;height:520px;background:url(mandala.svg) center/contain no-repeat;opacity:.16;pointer-events:none;z-index:-1}body:before{left:-260px;top:30%}body:after{right:-260px;bottom:-160px}
 a{color:var(--teal)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
 header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 5vw;background:#fbf9f4ee;border-bottom:1px solid var(--line)}
@@ -19,3 +26,13 @@ ol{list-style:none;padding:0;border-left:1px solid var(--ochre)}ol li{padding:0 
 .ask{position:fixed;right:18px;bottom:18px;z-index:6;background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px}.ask summary{cursor:pointer;list-style:none}.ask a{display:block;color:#fff;margin-top:10px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.art{max-width:340px;margin:auto}nav a{margin-right:12px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+body{background-color:transparent}html{background:var(--bg)}
+.wheel{animation:float 9s ease-in-out infinite}@keyframes float{50%{transform:translateY(-16px) rotate(4deg)}}
+.card{border-radius:14px;transition:transform .25s,box-shadow .25s;background:#fffdf9e8}.card:hover{box-shadow:0 18px 40px #6b502822}.btn{border-radius:40px}
+footer{max-width:none;padding:0 0 90px}footer img.heritage{display:block;width:100%;opacity:1;mix-blend-mode:multiply;min-height:190px;object-fit:cover}
+.legal a{margin:0 9px}#bar{position:fixed;top:0;left:0;height:3px;background:var(--ochre);z-index:9;width:0}
+#search{font:inherit;width:100%;max-width:360px;padding:9px 18px;border:1px solid var(--line);border-radius:30px;background:#fffdf9;margin-bottom:18px;display:block}
+.tools{position:fixed;left:14px;bottom:18px;z-index:6;display:flex;gap:8px}.tools button{font:inherit;font-size:14px;background:#fffdf9;border:1px solid var(--line);border-radius:30px;padding:5px 14px;cursor:pointer}
+#consent{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(560px,92vw);background:#fffdf9;border:1px solid var(--ochre);border-radius:16px;padding:18px 22px;z-index:8;box-shadow:0 18px 50px #0002}
+.still .wheel{animation:none}@media(prefers-reduced-motion:reduce){.wheel{animation:none}.card{transition:none}}
