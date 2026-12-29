@@ -182,3 +182,42 @@
   place();
   setTimeout(place, 1500);
 })();
+/* NAME */
+(function () {
+  var sel = document.getElementById('siteLanguage');
+  if (!sel) return;
+  var T = {
+    en: ['Pratyush Swain', 'Secure HTTPS connection', 'Connection is not secure', 'Team Developer: '],
+    hi: ['\u092a\u094d\u0930\u0924\u094d\u092f\u0941\u0937 \u0938\u094d\u0935\u093e\u0908\u0902', '\u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 HTTPS \u0915\u0928\u0947\u0915\u094d\u0936\u0928', '\u0915\u0928\u0947\u0915\u094d\u0936\u0928 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0928\u0939\u0940\u0902 \u0939\u0948', '\u091f\u0940\u092e \u0921\u0947\u0935\u0932\u092a\u0930: '],
+    or: ['\u0b2a\u0b4d\u0b30\u0b24\u0b4d\u0b5f\u0b41\u0b37 \u0b38\u0b4d\u0b71\u0b3e\u0b07\u0b01', '\u0b38\u0b41\u0b30\u0b15\u0b4d\u0b37\u0b3f\u0b24 HTTPS \u0b38\u0b02\u0b2f\u0b4b\u0b17', '\u0b38\u0b02\u0b2f\u0b4b\u0b17 \u0b38\u0b41\u0b30\u0b15\u0b4d\u0b37\u0b3f\u0b24 \u0b28\u0b41\u0b39\u0b47\u0b01', '\u0b1f\u0b3f\u0b2e\u0b4d \u0b21\u0b47\u0b2d\u0b32\u0b2a\u0b30\u0b4d: ']
+  };
+  function lock(el) { el.classList.add('notranslate'); el.setAttribute('translate', 'no'); }
+  function set(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  var found = [];
+  document.querySelectorAll('main,footer').forEach(function (root) {
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) {
+      if (n.nodeValue.indexOf('Pratyush Swain') > -1 && !n.parentNode.closest('.notranslate,script')) found.push(n);
+    }
+  });
+  found.forEach(function (node) {
+    var box = document.createDocumentFragment();
+    node.nodeValue.split('Pratyush Swain').forEach(function (part, i) {
+      if (i) { var s = document.createElement('span'); s.className = 'myname'; lock(s); s.textContent = 'Pratyush Swain'; box.appendChild(s); }
+      box.appendChild(document.createTextNode(part));
+    });
+    node.replaceWith(box);
+  });
+  function apply() {
+    var t = T[sel.value] || T.en, bar = document.getElementById('sec');
+    document.querySelectorAll('.myname').forEach(function (s) { set(s, t[0]); });
+    if (!bar) return;
+    lock(bar);
+    var status = bar.querySelector('b');
+    if (status && !/\u2026/.test(status.textContent)) set(status, location.protocol === 'https:' ? '\uD83D\uDD12 ' + t[1] : t[2]);
+    set(bar.querySelector('span'), t[3] + t[0]);
+  }
+  sel.addEventListener('change', apply);
+  apply();
+  setInterval(apply, 500);
+})();
