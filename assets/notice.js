@@ -57,7 +57,6 @@
 /* SCROLL-WALL */
 (function () {
   if (/^\/(privacy|terms|copyright|messages)/.test(location.pathname)) return;
-  try { if (sessionStorage.getItem('wall-off')) return; } catch (e) {}
   var css = document.createElement('style');
   css.textContent =
     '#blur,#white{position:fixed;left:0;right:0;bottom:0;opacity:0;pointer-events:none}' +
@@ -69,9 +68,10 @@
   function make(id, html) { var d = document.createElement('div'); d.id = id; d.innerHTML = html; document.body.appendChild(d); return d; }
   var blur = make('blur', '');
   var card = make('dev', '<b>We are under development</b><br>Please check back soon.');
-  var white = make('white', '<h2>We are under development</h2><p>Please read our new 2027&ndash;28 policies.</p><p><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/copyright/">Copyright</a></p><button type="button">Continue browsing</button>');
+  var white = make('white', '<h2>We are under development</h2><p>Please read our new 2027&ndash;28 policies.</p><p><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/copyright/">Copyright</a></p>');
   function clamp(n) { return Math.max(0, Math.min(1, n)); }
   function update() {
+    if (scrollY > innerHeight * 2) scrollTo({ top: innerHeight * 2, behavior: 'instant' });
     var y = scrollY / innerHeight, w = clamp((y - 1.4) / 0.6);
     card.style.display = y > 0.3 && w === 0 ? 'block' : 'none';
     blur.style.opacity = clamp((y - 0.7) / 0.6);
@@ -80,11 +80,6 @@
     white.style.visibility = w > 0 ? 'visible' : 'hidden';
     white.style.pointerEvents = w > 0.8 ? 'auto' : 'none';
   }
-  white.querySelector('button').onclick = function () {
-    removeEventListener('scroll', update);
-    blur.remove(); card.remove(); white.remove();
-    try { sessionStorage.setItem('wall-off', '1'); } catch (e) {}
-  };
   addEventListener('scroll', update, { passive: true });
   update();
 })();
