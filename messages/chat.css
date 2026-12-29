@@ -1,0 +1,7 @@
+body{margin:0;background:#FBF9F4;color:#24211D;font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px}
+h1{font-family:Georgia,serif;font-weight:400}a{color:#1D5C58}
+input,textarea{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;border:1px solid #A9824C;border-radius:10px;font:inherit;background:#fff}
+button{background:#1D5C58;color:#fff;border:0;border-radius:30px;padding:10px 22px;margin:4px 4px 4px 0;font:inherit;cursor:pointer}
+#log p{white-space:pre-wrap;overflow-wrap:anywhere;background:#F7F0E4;border-radius:14px;padding:10px 14px;margin:8px 40px 8px 0}
+#log p.me{background:#dcebe8;margin:8px 0 8px 40px}[hidden]{display:none}

@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Inbox</title><link rel="stylesheet" href="chat.css"></head><body data-admin>
+<main><h1>Inbox</h1>
+<form id="login"><input id="email" type="email" placeholder="Admin email" required><input id="pw" type="password" placeholder="Login password" required><input id="pass" type="password" placeholder="Secret key passphrase (12+ characters)" minlength="12" required><button>Open inbox</button></form>
+<textarea id="setup" readonly hidden></textarea><div id="threads"></div><div id="log" aria-live="polite"></div>
+<form id="send" hidden><textarea id="text" placeholder="Your reply" maxlength="2000" required></textarea><button>Reply</button></form><p id="status" role="status"></p></main>
+<script type="module" src="chat.js"></script></body></html>
