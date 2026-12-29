@@ -226,3 +226,30 @@
   place();
   setInterval(place, 1000);
 })();
+/* BUILD-ART */
+(function () {
+  var white = document.getElementById('white');
+  if (!white) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '#art{width:min(360px,80vw);max-height:32vh}' +
+    '#art .hook{animation:drop 3s ease-in-out infinite}@keyframes drop{0%,100%{transform:translateY(0)}50%{transform:translateY(38px)}}' +
+    '#art .blk{animation:pop 3s infinite}@keyframes pop{0%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}' +
+    '#art .gear{transform-origin:286px 170px;animation:turn 4s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}';
+  document.head.appendChild(css);
+  var svg =
+    '<svg id="art" viewBox="0 0 320 210" role="img" aria-label="A web page under construction">' +
+    '<rect x="30" y="50" width="230" height="140" rx="10" fill="#FBF9F4" stroke="#1D5C58" stroke-width="3"/>' +
+    '<path d="M30 74H260" stroke="#1D5C58" stroke-width="3"/>' +
+    '<circle cx="44" cy="62" r="4" fill="#D9534F"/><circle cx="58" cy="62" r="4" fill="#C08F45"/><circle cx="72" cy="62" r="4" fill="#1D5C58"/>' +
+    '<rect class="blk" x="46" y="88" width="198" height="26" rx="4" fill="#1D5C58"/>' +
+    '<rect class="blk" style="animation-delay:.4s" x="46" y="124" width="92" height="50" rx="4" fill="#C08F45"/>' +
+    '<rect class="blk" style="animation-delay:.8s" x="152" y="124" width="92" height="12" rx="4" fill="#8FB4CC"/>' +
+    '<rect class="blk" style="animation-delay:1.1s" x="152" y="144" width="70" height="12" rx="4" fill="#8FB4CC"/>' +
+    '<path d="M300 190V10H150" fill="none" stroke="#C08F45" stroke-width="6"/>' +
+    '<g class="hook"><path d="M175 -30V34" stroke="#24211D" stroke-width="2"/><rect x="158" y="34" width="34" height="22" rx="3" fill="#D9534F"/></g>' +
+    '<g class="gear"><circle cx="286" cy="170" r="17" fill="none" stroke="#24211D" stroke-width="8" stroke-dasharray="7 6.35"/><circle cx="286" cy="170" r="11" fill="#24211D"/><circle cx="286" cy="170" r="4" fill="#fff"/></g>' +
+    '<text x="170" y="174" font-family="monospace" font-size="20" fill="#24211D">&lt;/&gt;</text>' +
+    '</svg>';
+  white.insertAdjacentHTML('afterbegin', svg);
+})();
