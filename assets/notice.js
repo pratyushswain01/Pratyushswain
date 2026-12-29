@@ -274,3 +274,39 @@
     '<div id="steps"><span class="done">&#10003; New design</span><span class="done">&#10003; New Year theme</span><span class="done">&#10003; 2027&ndash;28 policies</span><span>&#9881; Private messaging</span><span>&#9881; More features</span></div>' +
     '<div id="go"><a href="mailto:email@pratyushswain.in">Email me</a><a href="/messages/">Send a message</a><a href="https://github.com/pratyushswain01" target="_blank" rel="noopener">GitHub</a></div>');
 })();
+/* PC-ART */
+(function () {
+  var old = document.getElementById('art');
+  if (!old) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '#art .s{transform-box:fill-box;transform-origin:left center;animation:show 6s ease-out infinite both}' +
+    '@keyframes show{0%{opacity:0;transform:scaleX(0)}10%,70%{opacity:1;transform:scaleX(1)}80%,100%{opacity:0;transform:scaleX(1)}}' +
+    '#art .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}' +
+    '@media(prefers-reduced-motion:reduce){#art *{animation:none!important}}';
+  document.head.appendChild(css);
+  function bar(x, y, w, h, color, delay) {
+    return '<rect class="s" style="animation-delay:' + delay + 's" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="' + color + '"/>';
+  }
+  var svg =
+    '<svg id="art" class="notranslate" viewBox="0 0 360 250" role="img" aria-label="Computer building the pratyush.dev website">' +
+    '<rect x="14" y="6" width="332" height="200" rx="12" fill="#24211D"/>' +
+    '<rect x="24" y="16" width="312" height="180" rx="4" fill="#FBF9F4"/>' +
+    '<circle cx="36" cy="28" r="3.5" fill="#D9534F"/><circle cx="47" cy="28" r="3.5" fill="#C08F45"/><circle cx="58" cy="28" r="3.5" fill="#1D5C58"/>' +
+    '<rect x="72" y="20" width="250" height="16" rx="8" fill="#fff" stroke="#A9824C"/>' +
+    '<text x="197" y="32" text-anchor="middle" font-family="monospace" font-size="11" fill="#24211D">https://pratyush.dev</text>' +
+    '<rect x="24" y="42" width="128" height="154" fill="#14202B"/>' +
+    bar(34, 54, 46, 6, '#F6DC9A', 0) + bar(44, 68, 90, 6, '#8FE0B0', 0.6) + bar(44, 82, 70, 6, '#8FB4CC', 0.9) +
+    bar(34, 100, 58, 6, '#F6DC9A', 1.4) + bar(44, 114, 96, 6, '#8FE0B0', 1.8) + bar(44, 128, 62, 6, '#8FB4CC', 2.2) +
+    bar(34, 146, 40, 6, '#F6DC9A', 2.7) + bar(44, 160, 82, 6, '#8FE0B0', 3) +
+    '<rect class="cur" x="34" y="176" width="7" height="11" fill="#fff"/>' +
+    bar(162, 50, 164, 14, '#1D5C58', 0.6) +
+    bar(162, 72, 96, 10, '#24211D', 1.4) + bar(162, 88, 80, 5, '#B8B0A2', 1.6) + bar(162, 97, 88, 5, '#B8B0A2', 1.8) +
+    bar(162, 108, 44, 13, '#C08F45', 2.2) +
+    '<g class="s" style="animation-delay:2.4s" fill="none" stroke="#A9824C" stroke-width="2"><circle cx="298" cy="100" r="24"/><circle cx="298" cy="100" r="5"/><path d="M274 100h48M298 76v48M281 83l34 34M315 83l-34 34"/></g>' +
+    bar(162, 134, 50, 34, '#8FB4CC', 3) + bar(219, 134, 50, 34, '#F6DC9A', 3.3) + bar(276, 134, 50, 34, '#8FE0B0', 3.6) +
+    bar(162, 178, 164, 10, '#24211D', 4) +
+    '<path d="M155 206h50l8 28h-66z" fill="#B8B0A2"/><rect x="112" y="234" width="136" height="9" rx="4" fill="#24211D"/>' +
+    '</svg>';
+  old.outerHTML = svg;
+})();
