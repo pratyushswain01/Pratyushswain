@@ -83,3 +83,44 @@
   addEventListener('scroll', update, { passive: true });
   update();
 })();
+/* TOOLS */
+(function () {
+  var css = document.createElement('style');
+  css.textContent =
+    'iframe.skiptranslate,.goog-te-banner-frame,body>.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt{display:none!important;visibility:hidden!important}' +
+    'html body{top:0!important}.rb1{top:190px}' +
+    '#fs{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}' +
+    '#fs button{border:1px solid #1D5C58;background:#fffdf9;color:#1D5C58;border-radius:14px;padding:4px 9px;cursor:pointer}' +
+    '#agree{position:fixed;left:14px;bottom:76px;z-index:10;max-width:250px;background:#fffdf9;color:#24211D;border:1px solid #A9824C;border-radius:14px;padding:12px 14px;font:13px/1.4 sans-serif;box-shadow:0 8px 24px #0002}' +
+    '#agree button{margin-top:8px;background:#1D5C58;color:#fff;border:0;border-radius:20px;padding:6px 16px;cursor:pointer}';
+  document.head.appendChild(css);
+
+  var size = 1;
+  try { size = Number(localStorage.getItem('text-size')) || 1; } catch (e) {}
+  function apply(n) {
+    size = Math.max(0.85, Math.min(1.3, n));
+    document.querySelectorAll('main,footer').forEach(function (el) { el.style.zoom = size; });
+    try { localStorage.setItem('text-size', size); } catch (e) {}
+  }
+  var box = document.createElement('span');
+  box.id = 'fs'; box.className = 'notranslate';
+  [['A\u2212', -0.1, 'Decrease text size'], ['A+', 0.1, 'Increase text size']].forEach(function (x) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = x[0]; b.title = x[2]; b.setAttribute('aria-label', x[2]);
+    b.onclick = function () { apply(size + x[1]); };
+    box.appendChild(b);
+  });
+  var lang = document.getElementById('siteLanguage');
+  var spot = lang ? lang.parentNode : document.querySelector('header');
+  if (spot) spot.appendChild(box);
+  apply(size);
+
+  try { if (localStorage.getItem('terms-2027')) return; } catch (e) {}
+  var a = document.createElement('div');
+  a.id = 'agree';
+  a.innerHTML = 'I accept the <a href="/terms/">Terms</a>, <a href="/privacy/">Privacy</a> and <a href="/copyright/">Copyright</a> notices.<br><button type="button">Accept</button>';
+  a.querySelector('button').onclick = function () {
+    a.remove(); try { localStorage.setItem('terms-2027', new Date().toISOString()); } catch (e) {}
+  };
+  document.body.appendChild(a);
+})();
