@@ -32,3 +32,25 @@
   };
   document.body.appendChild(n);
 })();
+/* HEADER-STRIP */
+(function () {
+  var css = document.createElement('style');
+  css.textContent =
+    '.rb{width:480px}.rb1{top:95px;right:-130px}.rb2{bottom:95px;left:-130px}' +
+    '.rb span{animation:run 14s linear infinite}' +
+    '#sec{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:6px 12px;background:#14202B;color:#FBF9F4;font:13px sans-serif}' +
+    '#sec b{color:#8FE0B0;font-weight:600}' +
+    '@media(max-width:600px){.rb{width:340px}.rb1{top:70px;right:-100px}.rb2{bottom:70px;left:-100px}}';
+  document.head.appendChild(css);
+  var bar = document.createElement('div'), s = document.createElement('b'), dev = document.createElement('span');
+  bar.id = 'sec';
+  s.setAttribute('role', 'status');
+  s.textContent = 'Checking connection\u2026';
+  dev.textContent = 'Team Developer: Pratyush Swain';
+  bar.append(s, dev);
+  var head = document.querySelector('header');
+  if (head) head.before(bar); else document.body.prepend(bar);
+  setTimeout(function () {
+    s.textContent = location.protocol === 'https:' ? '\uD83D\uDD12 Secure HTTPS connection' : 'Connection is not secure';
+  }, 1500);
+})();
