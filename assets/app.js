@@ -1,0 +1,2 @@
+document.querySelectorAll('.filters button').forEach((b,i)=>{if(!i)b.className='on';b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.className=x===b?'on':'');document.querySelectorAll('.card').forEach(c=>c.hidden=b.dataset.f!=='All'&&c.dataset.g!==b.dataset.f)}});
+const c=document.getElementById('copy');if(c)c.onclick=()=>navigator.clipboard.writeText(c.dataset.v).then(()=>c.textContent='Email address copied').catch(()=>c.textContent=c.dataset.v);

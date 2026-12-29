@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    /* Using standard tailwind colors if 'ink' isn't defined in your config */
+    @apply font-sans text-gray-900 bg-white;
+    margin: 0;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    /* Using standard tailwind blue if 'accent' isn't defined */
+    @apply ring-2 ring-blue-500 ring-offset-2;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
