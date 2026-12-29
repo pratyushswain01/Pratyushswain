@@ -21,3 +21,18 @@ c.querySelectorAll('button').forEach(b=>b.onclick=()=>{set('consent',b.dataset.v
 if(!get('consent'))ask();D.querySelectorAll('[data-consent]').forEach(a=>a.onclick=e=>{e.preventDefault();ask()});
 const grid=D.querySelector('.grid');if(grid){const s=D.createElement('input');s.id='search';s.type='search';s.placeholder='Search projects or tools';s.setAttribute('aria-label',s.placeholder);grid.before(s);
 s.oninput=()=>{D.querySelector('.filters button').click();const q=s.value.toLowerCase();grid.querySelectorAll('.card').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q))}}})();
+(()=>{const API_URL='';/* later: your server endpoint. It gets {question} and returns {answer}. Never put an API key in this file. */
+const $=i=>document.getElementById(i),chat=$('chat'),log=$('log');if(!chat)return;
+const A=[[/project|built|work|sentinel|vessel/i,'My projects include UPSCgurukul, Sentinel5G, VesselCare and a JAM Physics Planner. See the Work section on the home page.'],
+[/gurukul|upsc/i,'UPSCgurukul is my learning platform for UPSC aspirants: upscgurukul.online'],
+[/skill|tech|stack|code/i,'I work with HTML, CSS, JavaScript, TypeScript, React, Next.js, Python, Flask, Firebase and Supabase.'],
+[/study|physics|education|intern/i,'B.Sc. Physics at Berhampur University (SDVM), with a theoretical physics internship on meson mass spectra.'],
+[/contact|email|hire|collab/i,'Email me at pratyushkumarswain01@gmail.com']];
+const say=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';log.appendChild(p);log.scrollTop=log.scrollHeight;return p};
+async function ask(q){say(q,true);const p=say('…');if(API_URL){try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});if(!r.ok)throw 0;p.textContent=(await r.json()).answer;return}catch(e){}}
+const hit=A.find(a=>a[0].test(q));p.textContent=hit?hit[1]:'I do not have a ready answer for that. Email pratyushkumarswain01@gmail.com'}
+['My projects','Skills','Education','UPSCgurukul','Contact'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask(t);$('chips').appendChild(b)});
+say('Hello. These are ready-made answers about my work. Pick a topic or type a question.');
+const show=o=>{chat.hidden=!o;$('askbtn').setAttribute('aria-expanded',o);if(o)$('q').focus()};
+$('askbtn').onclick=()=>show(chat.hidden);$('shut').onclick=()=>show(false);addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+$('af').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(v){$('q').value='';ask(v)}}})();
