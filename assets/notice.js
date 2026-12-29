@@ -124,3 +124,38 @@
   };
   document.body.appendChild(a);
 })();
+/* LANG */
+(function () {
+  var sel = document.getElementById('siteLanguage');
+  if (!sel) return;
+  var saved = (document.cookie.match(/googtrans=\/en\/(hi|or)/) || [])[1];
+  if (saved) sel.value = saved;
+  var T = {
+    en: ['Namaskar, I am', 'Pratyush Swain'],
+    hi: ['\u0928\u092e\u0938\u094d\u0915\u093e\u0930, \u092e\u0948\u0902 \u0939\u0942\u0901', '\u092a\u094d\u0930\u0924\u094d\u092f\u0941\u0937 \u0938\u094d\u0935\u093e\u0908\u0902'],
+    or: ['\u0b28\u0b2e\u0b38\u0b4d\u0b15\u0b3e\u0b30, \u0b2e\u0b41\u0b01', '\u0b2a\u0b4d\u0b30\u0b24\u0b4d\u0b5f\u0b41\u0b37 \u0b38\u0b4d\u0b71\u0b3e\u0b07\u0b01']
+  };
+  function keep(el, text) {
+    if (!el) return;
+    el.classList.add('notranslate'); el.setAttribute('translate', 'no');
+    el.textContent = text;
+  }
+  function apply() {
+    var t = T[sel.value] || T.en, brand = document.querySelector('.brand');
+    keep(document.querySelector('.hero p.hi'), t[0]);
+    keep(document.querySelector('.hero h1'), t[1]);
+    if (brand) {
+      var img = brand.querySelector('img'), name = document.createElement('span');
+      keep(name, t[1]);
+      brand.replaceChildren.apply(brand, img ? [img, name] : [name]);
+    }
+  }
+  sel.addEventListener('change', apply);
+  apply();
+  setInterval(function () {
+    document.querySelectorAll('iframe.skiptranslate,.goog-te-banner-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd').forEach(function (el) {
+      el.style.setProperty('display', 'none', 'important');
+    });
+    document.body.style.setProperty('top', '0', 'important');
+  }, 500);
+})();

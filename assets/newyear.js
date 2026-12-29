@@ -77,10 +77,17 @@
   function greet() {
     var left = midnight - now().getTime(), here = left <= 0;
     var s = Math.max(0, Math.floor(left / 1000));
-    banner.textContent = 'Happy New Year ' + year + (here ? '!' : ' in advance!');
+    var sel = document.getElementById('siteLanguage');
+    var W = {
+      en: [here ? 'Happy New Year ' + year + '!' : 'Happy New Year ' + year + ' in advance!', 'Wishing you a bright and joyful year.', 'to go'],
+      hi: [here ? '\u0928\u0935 \u0935\u0930\u094d\u0937 ' + year + ' \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0901!' : '\u0928\u0935 \u0935\u0930\u094d\u0937 ' + year + ' \u0915\u0940 \u0905\u0917\u094d\u0930\u093f\u092e \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0901!', '\u0906\u092a\u0915\u093e \u0935\u0930\u094d\u0937 \u092e\u0902\u0917\u0932\u092e\u092f \u0939\u094b\u0964', '\u092c\u093e\u0915\u0940'],
+      or: [here ? '\u0b28\u0b42\u0b24\u0b28 \u0b2c\u0b30\u0b4d\u0b37 ' + year + ' \u0b30 \u0b36\u0b41\u0b2d\u0b47\u0b1a\u0b4d\u0b1b\u0b3e!' : '\u0b28\u0b42\u0b24\u0b28 \u0b2c\u0b30\u0b4d\u0b37 ' + year + ' \u0b30 \u0b05\u0b17\u0b4d\u0b30\u0b40\u0b2e \u0b36\u0b41\u0b2d\u0b47\u0b1a\u0b4d\u0b1b\u0b3e!', '\u0b06\u0b2a\u0b23\u0b19\u0b4d\u0b15 \u0b2c\u0b30\u0b4d\u0b37 \u0b06\u0b28\u0b28\u0b4d\u0b26\u0b2e\u0b5f \u0b39\u0b47\u0b09\u0964', '\u0b2c\u0b3e\u0b15\u0b3f']
+    }[sel ? sel.value : 'en'];
+    banner.className = 'notranslate'; banner.setAttribute('translate', 'no');
+    banner.textContent = W[0];
     var sub = document.createElement('small');
-    sub.textContent = here ? 'Wishing you a bright and joyful year.' :
-      Math.floor(s / 86400) + 'd ' + Math.floor(s / 3600) % 24 + 'h ' + Math.floor(s / 60) % 60 + 'm ' + s % 60 + 's to go';
+    sub.textContent = here ? W[1] :
+      Math.floor(s / 86400) + 'd ' + Math.floor(s / 3600) % 24 + 'h ' + Math.floor(s / 60) % 60 + 'm ' + s % 60 + 's ' + W[2];
     banner.appendChild(sub);
     if (here && arrived !== true) burst();
     arrived = here;
