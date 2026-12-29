@@ -2,7 +2,7 @@ document.querySelectorAll('.filters button').forEach((b,i)=>{if(!i)b.className='
 const c=document.getElementById('copy');if(c)c.onclick=()=>navigator.clipboard.writeText(c.dataset.v).then(()=>c.textContent='Email address copied').catch(()=>c.textContent=c.dataset.v);
 (()=>{const D=document,R=D.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ok=()=>get('consent')==='yes';
-let still=calm||(ok()&&get('motion')==='off');
+let still=false;
 const add=(t,p)=>Object.assign(D.body.appendChild(D.createElement(t)),p);
 const cv=add('canvas',{id:'dots'}),x=cv.getContext('2d'),bar=add('div',{id:'bar'});let W,H,pts=[],mx=-999,my=-999;
 function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);pts=[];const g=W<700?24:22;

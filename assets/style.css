@@ -36,7 +36,7 @@ footer{max-width:none;padding:0 0 90px}footer img.heritage{display:block;width:1
 .tools{position:fixed;left:14px;bottom:18px;z-index:6;display:flex;gap:8px}.tools button{font:inherit;font-size:14px;background:#fffdf9;border:1px solid var(--line);border-radius:30px;padding:5px 14px;cursor:pointer}
 #consent{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(560px,92vw);background:#fffdf9;border:1px solid var(--ochre);border-radius:16px;padding:18px 22px;z-index:8;box-shadow:0 18px 50px #0002}
 .still .wheel{animation:none}@media(prefers-reduced-motion:reduce){.wheel{animation:none}.card{transition:none}}
-.chakra{display:block;width:100%;max-width:470px;margin:auto;animation:turn 60s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.still .chakra{animation:none}@media(prefers-reduced-motion:reduce){.chakra{animation:none}}
+.chakra{display:block;width:100%;max-width:470px;margin:auto;animation:turn 60s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.still .chakra{animation:none}
 body:before,body:after{display:none}
 .pts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 28px}.pts li:before{content:"✦ ";color:var(--ochre)}
 .graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:30px;margin-bottom:34px}figcaption{font-weight:600;margin-bottom:10px}.bar{display:grid;grid-template-columns:100px 1fr 24px;gap:10px;align-items:center;font-size:15px}.bar i{height:10px;width:var(--w);border-radius:9px;background:linear-gradient(90deg,var(--ochre),var(--teal))}
@@ -48,3 +48,17 @@ body:before,body:after{display:none}
 #log{height:min(260px,40vh);overflow:auto;padding:12px}#log p{margin:6px 0;padding:8px 12px;border-radius:12px;background:#f3ede0;font-size:15px}#log p.me{background:var(--teal);color:#fff;margin-left:40px}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px}#chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:none;border-radius:20px;padding:3px 10px;cursor:pointer}
 #af{display:flex;gap:8px;padding:12px}#q{flex:1;min-width:0;font:inherit;padding:6px 14px;border:1px solid var(--line);border-radius:30px}#af button{font:inherit;background:var(--teal);color:#fff;border:0;border-radius:30px;padding:0 16px}
+/* PORTFOLIO DETAIL EXPANSION */
+.profile-grid,.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+.profile-card,.skill-box{padding:25px;border:1px solid var(--line);border-radius:15px;background:#fffdf9e8}
+.profile-card span,.skill-box span,.project-highlight>span,.opportunity>span{font-size:12px;letter-spacing:1.5px;color:var(--ochre);font-weight:600}
+.profile-card h3,.skill-box h3,.project-highlight h3,.opportunity h3{font-size:24px;margin:12px 0}
+.profile-card p,.skill-box p,.project-highlight p,.opportunity p{color:var(--soft);line-height:1.8}
+.project-highlight,.opportunity{margin:32px 0;padding:30px;border:1px solid var(--line);border-radius:18px;background:#f6f0e5}
+.project-highlight{border-left:4px solid var(--ochre)}
+.opportunity{border-left:4px solid var(--teal)}
+#capabilities{scroll-margin-top:35px}
+@media(max-width:760px){.profile-grid,.skill-groups{grid-template-columns:1fr}.profile-card,.skill-box{padding:21px}}
+/* WHATSAPP CONTACT */
+.whatsapp{background:#16834a!important;border-color:#16834a!important;color:white!important}
+.whatsapp:hover{background:#116b3c!important;transform:translateY(-2px)}
