@@ -54,3 +54,37 @@
     s.textContent = location.protocol === 'https:' ? '\uD83D\uDD12 Secure HTTPS connection' : 'Connection is not secure';
   }, 1500);
 })();
+/* SCROLL-WALL */
+(function () {
+  if (/^\/(privacy|terms|copyright|messages)/.test(location.pathname)) return;
+  try { if (sessionStorage.getItem('wall-off')) return; } catch (e) {}
+  var css = document.createElement('style');
+  css.textContent =
+    '#blur,#white{position:fixed;left:0;right:0;bottom:0;opacity:0;pointer-events:none}' +
+    '#blur{height:75vh;z-index:11;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%);background:linear-gradient(transparent,#fff9)}' +
+    '#white{height:80vh;z-index:12;visibility:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px;box-sizing:border-box;background:linear-gradient(transparent,#fff 40%);color:#24211D;font:16px/1.5 sans-serif}' +
+    '#white a{margin:0 8px;color:#1D5C58}#white button{margin-top:14px;background:#1D5C58;color:#fff;border:0;border-radius:30px;padding:11px 26px;cursor:pointer}' +
+    '#dev{position:fixed;right:16px;bottom:140px;z-index:13;max-width:270px;background:#fff;color:#24211D;border-radius:18px;padding:16px 20px;font:15px/1.4 sans-serif;box-shadow:0 10px 35px #0003;display:none}';
+  document.head.appendChild(css);
+  function make(id, html) { var d = document.createElement('div'); d.id = id; d.innerHTML = html; document.body.appendChild(d); return d; }
+  var blur = make('blur', '');
+  var card = make('dev', '<b>We are under development</b><br>Please check back soon.');
+  var white = make('white', '<h2>We are under development</h2><p>Please read our new 2027&ndash;28 policies.</p><p><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/copyright/">Copyright</a></p><button type="button">Continue browsing</button>');
+  function clamp(n) { return Math.max(0, Math.min(1, n)); }
+  function update() {
+    var y = scrollY / innerHeight, w = clamp((y - 1.4) / 0.6);
+    card.style.display = y > 0.3 && w === 0 ? 'block' : 'none';
+    blur.style.opacity = clamp((y - 0.7) / 0.6);
+    white.style.opacity = w;
+    white.style.transform = 'translateY(' + (1 - w) * 40 + '%)';
+    white.style.visibility = w > 0 ? 'visible' : 'hidden';
+    white.style.pointerEvents = w > 0.8 ? 'auto' : 'none';
+  }
+  white.querySelector('button').onclick = function () {
+    removeEventListener('scroll', update);
+    blur.remove(); card.remove(); white.remove();
+    try { sessionStorage.setItem('wall-off', '1'); } catch (e) {}
+  };
+  addEventListener('scroll', update, { passive: true });
+  update();
+})();
