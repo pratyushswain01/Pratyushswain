@@ -159,3 +159,17 @@
     document.body.style.setProperty('top', '0', 'important');
   }, 500);
 })();
+/* MOBILE */
+(function () {
+  if (!window.matchMedia('(max-width:700px)').matches) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.rb.rb1,.rb.rb2{position:static;transform:none;width:100%;box-shadow:none;padding:4px 0;font-size:11px}' +
+    '#fs{display:none}' +
+    '#agree{left:10px;max-width:200px;font-size:12px;padding:8px 10px}';
+  document.head.appendChild(css);
+  document.querySelectorAll('main,footer').forEach(function (el) { el.style.zoom = 1; });
+  var head = document.querySelector('header');
+  var strips = document.querySelectorAll('.rb');
+  if (head && strips.length) head.after.apply(head, strips);
+})();
