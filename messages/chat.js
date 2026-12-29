@@ -71,7 +71,9 @@ $("send").onsubmit=async e=>{
   $("text").value="";
   if(!admin){$("name").required=false;$("name").value="";$("name").hidden=true;}
   say("Sent.");seen="";await load();
- }catch(err){say("Not sent: "+err.message);}
+ }catch(err){console.error("PRIVATE MESSAGING SEND FAILURE:", err);
+console.error("ERROR STACK:", err?.stack);
+say("Not sent: "+(err?.message || String(err)));}
  button.disabled=false;
 };
 async function adminKey(pass){
