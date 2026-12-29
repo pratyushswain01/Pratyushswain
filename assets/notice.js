@@ -253,3 +253,24 @@
     '</svg>';
   white.insertAdjacentHTML('afterbegin', svg);
 })();
+/* EXTRAS */
+(function () {
+  var white = document.getElementById('white');
+  if (!white) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '#white{height:94vh;height:94dvh}#white h2{margin:6px 0;font-size:clamp(20px,5vw,30px)}#white p{margin:6px 0}#art{max-height:24vh;flex-shrink:1;min-height:0}' +
+    '#prog{width:min(360px,80vw);height:10px;flex:none;border-radius:10px;margin:8px 0;background:repeating-linear-gradient(45deg,#C08F45 0 12px,#F6DC9A 12px 24px);background-size:34px 34px;animation:move 1s linear infinite}' +
+    '@keyframes move{to{background-position:34px 0}}' +
+    '#steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0;max-width:520px}' +
+    '#steps span{border:1px solid #1D5C58;border-radius:20px;padding:3px 11px;font-size:13px}' +
+    '#steps .done{background:#1D5C58;color:#fff}' +
+    '#go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}' +
+    '#white #go a{margin:0;background:#1D5C58;color:#fff;border-radius:30px;padding:9px 18px;text-decoration:none;transition:transform .2s}' +
+    '#white #go a:hover{transform:translateY(-3px)}';
+  document.head.appendChild(css);
+  white.insertAdjacentHTML('beforeend',
+    '<div id="prog" aria-hidden="true"></div>' +
+    '<div id="steps"><span class="done">&#10003; New design</span><span class="done">&#10003; New Year theme</span><span class="done">&#10003; 2027&ndash;28 policies</span><span>&#9881; Private messaging</span><span>&#9881; More features</span></div>' +
+    '<div id="go"><a href="mailto:email@pratyushswain.in">Email me</a><a href="/messages/">Send a message</a><a href="https://github.com/pratyushswain01" target="_blank" rel="noopener">GitHub</a></div>');
+})();
