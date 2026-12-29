@@ -159,29 +159,6 @@
     document.body.style.setProperty('top', '0', 'important');
   }, 500);
 })();
-/* MOBILE */
-(function () {
-  if (!window.matchMedia('(max-width:700px)').matches) return;
-  var css = document.createElement('style');
-  css.textContent =
-    '.rb.rb1,.rb.rb2{width:220px;font-size:10px;padding:5px 0}' +
-    '.rb.rb1{right:-55px}' +
-    '.rb.rb2{left:-55px;bottom:150px}' +
-    '#fs{display:none}' +
-    '#agree{left:10px;max-width:200px;font-size:12px;padding:8px 10px}';
-  document.head.appendChild(css);
-  document.querySelectorAll('main,footer').forEach(function (el) { el.style.zoom = 1; });
-  function place() {
-    var top = document.querySelector('.rb1');
-    var anchor = document.getElementById('ny') || document.querySelector('header');
-    if (top && anchor) top.style.top = (Math.max(0, anchor.getBoundingClientRect().bottom) + 45) + 'px';
-  }
-  addEventListener('scroll', place, { passive: true });
-  addEventListener('resize', place);
-  addEventListener('load', place);
-  place();
-  setTimeout(place, 1500);
-})();
 /* NAME */
 (function () {
   var sel = document.getElementById('siteLanguage');
@@ -220,4 +197,25 @@
   sel.addEventListener('change', apply);
   apply();
   setInterval(apply, 500);
+})();
+/* MOBILE */
+(function () {
+  if (!window.matchMedia('(max-width:700px)').matches) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.rb.rb1,.rb.rb2{width:124vw;left:-12vw;right:auto;transform:rotate(6deg);font-size:11px;padding:6px 0}' +
+    '.rb.rb1{position:relative;top:auto}' +
+    '.rb.rb2{bottom:130px}' +
+    '#band{overflow:hidden;padding:30px 0}' +
+    '#fs{display:none}' +
+    '#agree{left:10px;max-width:200px;font-size:12px;padding:8px 10px}';
+  document.head.appendChild(css);
+  document.querySelectorAll('main,footer').forEach(function (el) { el.style.zoom = 1; });
+  var gold = document.querySelector('.rb1');
+  var anchor = document.getElementById('ny') || document.querySelector('header');
+  if (!gold || !anchor) return;
+  var band = document.createElement('div');
+  band.id = 'band';
+  band.appendChild(gold);
+  anchor.after(band);
 })();
